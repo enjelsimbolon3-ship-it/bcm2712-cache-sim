@@ -1,0 +1,5 @@
+ukuran,L1D_kami,L2_kami,L3_kami,L1D_pycachesim,L2_pycachesim,L3_pycachesim,cocok
+32 KB,512,0,0,512,0,0,True
+256 KB,1017,3079,0,1017,3079,0,True
+1 MB,1079,7974,7331,1079,7974,7331,True
+4 MB,1056,7354,25450,1056,7354,25450,True
