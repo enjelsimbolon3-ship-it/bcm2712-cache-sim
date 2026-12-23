@@ -6,15 +6,48 @@ array berbagai ukuran untuk menunjukkan batas L1/L2/L3.**
 
 ## Cara menjalankan
 
+### Di komputer sendiri
+
+Butuh Python 3 dan Git.
+
 ```bash
+git clone https://github.com/enjelsimbolon3-ship-it/bcm2712-cache-sim.git
+cd bcm2712-cache-sim
 pip install -r requirements.txt
 python run_all.py            # semua eksperimen (±1 menit), hasil di folder hasil/
 python run_all.py --cepat    # versi singkat untuk uji cepat
 pytest -q                    # menjalankan seluruh unit test
 ```
 
-Di Google Colab: unggah folder ini, lalu jalankan `!pip install -r requirements.txt`
-dan `!python run_all.py`, atau buka `laporan_eksperimen.ipynb`.
+### Di Google Colab
+
+Buat notebook baru, lalu jalankan di satu sel:
+
+```python
+!git clone https://github.com/enjelsimbolon3-ship-it/bcm2712-cache-sim.git
+%cd bcm2712-cache-sim
+!pip install -r requirements.txt
+!python run_all.py
+```
+
+Laporan eksperimen dapat dilihat di `laporan_eksperimen.ipynb`.
+
+## Struktur folder
+
+```
+bcm2712-cache-sim/
+├── config.py                  # parameter SoC BCM2712
+├── model.py                   # cache set-associative LRU
+├── simulator.py               # simulator hierarki L1/L2/L3/DRAM
+├── baseline.py                # konfigurasi pembanding
+├── experiments.py             # eksperimen E1-E6 dan grafik
+├── run_all.py                 # menjalankan semua eksperimen
+├── laporan_eksperimen.ipynb   # laporan dalam bentuk notebook
+├── requirements.txt           # daftar library
+├── KONTRIBUSI.md              # pembagian tugas anggota
+├── hasil/                     # keluaran CSV dan PNG
+└── tests/                     # unit test
+```
 
 ## Struktur dan pembagian modul
 
